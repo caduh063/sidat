@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orgulho do Campo</title>
+
+  <style>
+    /* Banner Agro Moderno */
+    .banner-agro {
+      background: url('https://www.gov.br/agricultura/pt-br/assuntos/noticias/rebanho-bovino-brasileiro-alcancou-recorde-de-234-4-milhoes-de-animais-em-2022/REBANHO.png') no-repeat center center;
+      background-size: cover;
+      color: #fff;
+      padding: 150px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Efeito de luz animada no fundo */
+    .banner-agro::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.15), transparent 70%);
+      animation: luzMovendo 8s linear infinite;
+    }
+
+    @keyframes luzMovendo {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(25%, 25%); }
+      100% { transform: translate(0, 0); }
+    }
+
+    /* Texto animado */
+    .banner-conteudo {
+      position: relative;
+      z-index: 2;
+    }
+
+    .banner-conteudo h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+      opacity: 0;
+      animation: aparecerTexto 2s ease forwards, piscar 3s ease-in-out infinite alternate 3s;
+    }
+
+    .banner-conteudo p {
+      font-size: 1.3rem;
+      font-weight: 300;
+      opacity: 0;
+      animation: aparecerTexto 2.5s ease forwards 1s;
+    }
+
+    @keyframes aparecerTexto {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes piscar {
+      0% { text-shadow: 0 0 10px #00eaff, 0 0 20px #00cfff, 0 0 30px #0072ff; }
+      100% { text-shadow: 0 0 15px #00eaff, 0 0 35px #00cfff, 0 0 45px #0072ff; }
+    }
+
+    /* Botão estiloso */
+    .botao {
+      display: inline-block;
+      background-color: #4dff00;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1rem;
+      position: relative;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 207, 255, 0.4);
+      margin-top: 30px;
+    }
+
+    .botao::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75px;
+      width: 50px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.5);
+      transform: skewX(-20deg);
+      transition: all 0.5s ease;
+    }
+
+    .botao:hover::before {
+      left: 150%;
+    }
+
+    .botao:hover {
+      background-color: #3ffb00;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 159, 204, 0.4);
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: #4a9fe0;
+      color: white;
+      padding: 15px;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+
+<body>
+  <section class="banner-agro">
+    <div class="banner-conteudo">
+      <h1>🌾 DECLARAÇÃO DE REBANHO 🌾</h1>
+      <p>venha fazer sua declaração de rebanho.</p>
+      <a href="http://sidato.adapec.to.gov.br/" 
+         target="_blank" class="botao">
+         Saiba mais
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2024 Meu Primeiro Site. Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>
